@@ -1,12 +1,13 @@
-'use client';
+"use client";
 
-import { useEffect, useRef, useState } from 'react';
-import type { PublicGuest, RsvpStatus } from '@/lib/db';
-import { EVENT } from '@/lib/event';
-import Countdown from './Countdown';
-import Sparkle from './Sparkle';
+import { useEffect, useRef, useState } from "react";
+import type { PublicGuest, RsvpStatus } from "@/lib/db";
+import { EVENT } from "@/lib/event";
+import Countdown from "./Countdown";
+import DressCouple from './DressCouple';
+import Sparkle from "./Sparkle";
 
-const SPARK_GLOW = { filter: 'drop-shadow(0 0 4px #7FB2FF)' };
+const SPARK_GLOW = { filter: "drop-shadow(0 0 4px #7FB2FF)" };
 
 function Kicker({ children }: { children: React.ReactNode }) {
   return (
@@ -60,16 +61,24 @@ export default function Invite({
     setSaving(status);
     setRsvpError(null);
     try {
-      const res = await fetch('/api/rsvp', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+      const res = await fetch("/api/rsvp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ status }),
       });
-      const data = (await res.json()) as { guest?: PublicGuest; error?: string };
-      if (!res.ok || !data.guest) throw new Error(data.error ?? 'Хадгалж чадсангүй');
+      const data = (await res.json()) as {
+        guest?: PublicGuest;
+        error?: string;
+      };
+      if (!res.ok || !data.guest)
+        throw new Error(data.error ?? "Хадгалж чадсангүй");
       onGuestChange(data.guest);
     } catch (e) {
-      setRsvpError(e instanceof Error ? e.message : 'Хадгалж чадсангүй. Дахин оролдоно уу.');
+      setRsvpError(
+        e instanceof Error
+          ? e.message
+          : "Хадгалж чадсангүй. Дахин оролдоно уу.",
+      );
     } finally {
       setSaving(null);
     }
@@ -100,11 +109,23 @@ export default function Invite({
             className="icon-btn"
             style={{ right: 16, top: 16 }}
             onClick={toggleSound}
-            aria-label={muted ? 'Видеоны дуу асаах' : 'Видеоны дуу унтраах'}
+            aria-label={muted ? "Видеоны дуу асаах" : "Видеоны дуу унтраах"}
           >
-            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+            <svg
+              aria-hidden="true"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.6"
+            >
               <path d="M4 9v6h4l5 4V5L8 9H4z" />
-              {muted ? <path d="M17 9l4 6M21 9l-4 6" /> : <path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" />}
+              {muted ? (
+                <path d="M17 9l4 6M21 9l-4 6" />
+              ) : (
+                <path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" />
+              )}
             </svg>
           </button>
         )}
@@ -115,6 +136,7 @@ export default function Invite({
         <p className="greet f-serif">
           Эрхэм хүндэт <em>{guest.name}</em> танаа, {EVENT.greeting}
         </p>
+        <p>Хүндэтгэсэн</p>
         <div className="host">{EVENT.host}</div>
       </section>
 
@@ -123,7 +145,15 @@ export default function Invite({
       <section className="section">
         <Kicker>ҮДЭШЛЭГИЙН МЭДЭЭЛЭЛ</Kicker>
         <div className="info-row">
-          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F3DDB0" strokeWidth="1.4">
+          <svg
+            aria-hidden="true"
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#F3DDB0"
+            strokeWidth="1.4"
+          >
             <rect x="3" y="5" width="18" height="16" />
             <path d="M3 10h18M8 3v4M16 3v4" />
           </svg>
@@ -133,7 +163,15 @@ export default function Invite({
           </div>
         </div>
         <div className="info-row">
-          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F3DDB0" strokeWidth="1.4">
+          <svg
+            aria-hidden="true"
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#F3DDB0"
+            strokeWidth="1.4"
+          >
             <path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" />
             <circle cx="12" cy="9" r="2.5" />
           </svg>
@@ -146,7 +184,7 @@ export default function Invite({
           </div>
         </div>
       </section>
-
+        <DressCouple />
       <section className="dress">
         <div className="tag">DRESS CODE</div>
         <div className="ttl f-deco">
@@ -154,7 +192,9 @@ export default function Invite({
           <span>{EVENT.dressCode.title}</span>
           <Sparkle size={12} style={SPARK_GLOW} />
         </div>
-        {EVENT.dressCode.colors && <div className="c">{EVENT.dressCode.colors}</div>}
+        {EVENT.dressCode.colors && (
+          <div className="c">{EVENT.dressCode.colors}</div>
+        )}
       </section>
 
       {guest.tableNo && (
@@ -174,21 +214,21 @@ export default function Invite({
           <div className="rsvp-btns">
             <button
               type="button"
-              className={`rsvp-btn yes ${guest.rsvp === 'yes' ? 'active' : ''}`}
-              onClick={() => answer('yes')}
+              className={`rsvp-btn yes ${guest.rsvp === "yes" ? "active" : ""}`}
+              onClick={() => answer("yes")}
               disabled={saving !== null}
-              aria-pressed={guest.rsvp === 'yes'}
+              aria-pressed={guest.rsvp === "yes"}
             >
-              {saving === 'yes' ? '…' : 'ИРНЭ'}
+              {saving === "yes" ? "…" : "ИРНЭ"}
             </button>
             <button
               type="button"
-              className={`rsvp-btn no ${guest.rsvp === 'no' ? 'active' : ''}`}
-              onClick={() => answer('no')}
+              className={`rsvp-btn no ${guest.rsvp === "no" ? "active" : ""}`}
+              onClick={() => answer("no")}
               disabled={saving !== null}
-              aria-pressed={guest.rsvp === 'no'}
+              aria-pressed={guest.rsvp === "no"}
             >
-              {saving === 'no' ? '…' : 'ИРЭХГҮЙ'}
+              {saving === "no" ? "…" : "ИРЭХГҮЙ"}
             </button>
           </div>
           {rsvpError && (
@@ -196,12 +236,12 @@ export default function Invite({
               {rsvpError}
             </div>
           )}
-          {!rsvpError && guest.rsvp === 'yes' && (
+          {!rsvpError && guest.rsvp === "yes" && (
             <div className="rsvp-done" role="status">
               Баярлалаа! Таныг BODI Night-д хүлээж байна ✦
             </div>
           )}
-          {!rsvpError && guest.rsvp === 'no' && (
+          {!rsvpError && guest.rsvp === "no" && (
             <div className="rsvp-done" role="status">
               Хариу өгсөнд баярлалаа.
             </div>
@@ -210,10 +250,20 @@ export default function Invite({
       </section>
 
       <footer className="footer">
-        <img src="/emblem.webp" alt="" width={44} height={43} style={{ display: 'block', margin: '0 auto 16px', filter: 'drop-shadow(0 0 10px rgba(127,178,255,.5))' }} />
-        <div className="kicker" style={{ color: '#8494BD' }}>
+        <img
+          src="/emblem.webp"
+          alt=""
+          width={44}
+          height={43}
+          style={{
+            display: "block",
+            margin: "0 auto 16px",
+            filter: "drop-shadow(0 0 10px rgba(127,178,255,.5))",
+          }}
+        />
+        <div className="kicker" style={{ color: "#8494BD" }}>
           <Sparkle size={8} />
-          <span style={{ fontSize: 13, letterSpacing: '.3em' }}>
+          <span style={{ fontSize: 13, letterSpacing: ".3em" }}>
             BODI GROUP · 2027
           </span>
           <Sparkle size={8} />

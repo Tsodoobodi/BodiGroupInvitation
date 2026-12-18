@@ -1,0 +1,74 @@
+.wrap {
+  position: relative;
+  width: min(300px, 72vw);
+  margin: 48px auto -8px;
+  opacity: 0;
+  transform: translateY(28px) scale(0.97);
+  transition: opacity 1.2s ease, transform 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.shown {
+  opacity: 1;
+  transform: none;
+}
+
+/* Тайзны прожекторын гэрэл: navy костюмыг дэвсгэрээс ялгаруулна */
+.spot {
+  position: absolute;
+  left: 50%;
+  top: 6%;
+  width: 150%;
+  height: 92%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 50% 42%,
+    rgba(127, 178, 255, 0.34) 0%,
+    rgba(79, 134, 255, 0.16) 38%,
+    rgba(79, 134, 255, 0) 70%
+  );
+  pointer-events: none;
+}
+
+.img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  /* Нимгэн гэрэлтсэн хүрээ + зөөлөн гэрэл */
+  filter: drop-shadow(0 0 1px rgba(220, 232, 255, 0.75)) drop-shadow(0 0 14px rgba(127, 178, 255, 0.4));
+}
+
+/* Хөлийн доорх гэрлийн тусгал */
+.floor {
+  position: absolute;
+  left: 50%;
+  bottom: -2%;
+  width: 90%;
+  height: 7%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(190, 212, 255, 0.35), rgba(190, 212, 255, 0) 70%);
+  pointer-events: none;
+}
+
+/* Даашинзан дээр гялалзах одод */
+.glint {
+  position: absolute;
+  margin: -7px 0 0 -7px;
+  opacity: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 0 5px #ffffff) drop-shadow(0 0 10px #7fb2ff);
+}
+.shown .glint {
+  animation: glint 2.4s ease-in-out infinite;
+}
+
+@keyframes glint {
+  0%, 100% { opacity: 0; transform: scale(0.3) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1) rotate(45deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wrap { transition: none; opacity: 1; transform: none; }
+  .shown .glint { animation: none; }
+}
