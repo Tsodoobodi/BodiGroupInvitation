@@ -1,0 +1,165 @@
+/* ================= Шинэ жилийн шөнийн тэнгэр ================= */
+
+.sky {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 120% 70% at 50% 0%, #163a96 0%, rgba(22, 58, 150, 0) 60%),
+    radial-gradient(ellipse at 50% 40%, #0f2b75 0%, #071a4c 45%, #020a20 100%);
+}
+
+/* Мананцар */
+.nebula { position: absolute; border-radius: 50%; filter: blur(70px); }
+.a { left: -90px; top: 18%; width: 320px; height: 320px; background: #2f5bff; opacity: 0.16; }
+.b { right: -100px; top: 55%; width: 340px; height: 340px; background: #7fb2ff; opacity: 0.12; }
+
+/* Сүүн зам: зүүн доодоос баруун дээш зөөлөн туяа */
+.milky {
+  position: absolute;
+  left: -20%;
+  top: 40%;
+  width: 140%;
+  height: 22%;
+  transform: rotate(-32deg);
+  background: radial-gradient(ellipse at center, rgba(190, 212, 255, 0.16) 0%, rgba(150, 180, 255, 0.07) 40%, rgba(150, 180, 255, 0) 70%);
+  filter: blur(18px);
+}
+
+/* Сар */
+.moon {
+  position: absolute;
+  left: 8%;
+  top: 2.5%;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 35%, #fbf8ee 0%, #e9e6da 55%, #cfd6e6 100%);
+  box-shadow: 0 0 30px 8px rgba(230, 238, 255, 0.35), 0 0 90px 30px rgba(127, 178, 255, 0.18);
+  opacity: 0.92;
+}
+.moon::before,
+.moon::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(170, 180, 205, 0.35);
+}
+.moon::before { width: 10px; height: 10px; left: 30%; top: 52%; }
+.moon::after { width: 6px; height: 6px; left: 58%; top: 28%; }
+
+/* Жижиг одод */
+.star {
+  position: absolute;
+  border-radius: 50%;
+  background: #eef4ff;
+  animation-name: twinkle;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+.glow { box-shadow: 0 0 6px 1px rgba(170, 200, 255, 0.85); }
+
+/* Том дөрвөн салаат од */
+.sparkle {
+  position: absolute;
+  filter: drop-shadow(0 0 6px #ffffff) drop-shadow(0 0 14px #7fb2ff);
+  animation-name: sparkle;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+/* Харвах од */
+.shooting {
+  position: absolute;
+  width: 130px;
+  height: 1.5px;
+  opacity: 0;
+  background: linear-gradient(90deg, rgba(234, 242, 255, 0), #ffffff);
+  filter: drop-shadow(0 0 4px #9dbbff);
+}
+.one { left: 72%; top: 8%; animation: shoot 7s ease-in 2s infinite; }
+.two { left: 40%; top: 30%; animation: shoot 9s ease-in 6.5s infinite; }
+
+/* ================= Санта ба цаа бугууд ================= */
+
+.flight {
+  position: absolute;
+  left: 0;
+  top: 0.5%;
+  width: min(250px, 62vw);
+  opacity: 0;
+  animation: fly 30s linear 3s infinite;
+  will-change: transform, opacity;
+}
+.bob { animation: bob 0.9s ease-in-out infinite; }
+.sleigh { display: block; width: 100%; height: auto; overflow: visible; }
+
+.silhouette {
+  fill: #d6e4ff;
+  filter: drop-shadow(0 0 3px rgba(190, 215, 255, 0.9)) drop-shadow(0 0 10px rgba(127, 178, 255, 0.6));
+}
+.line { fill: none; stroke: #d6e4ff; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.rein { fill: none; stroke: #d6e4ff; stroke-width: 0.8; opacity: 0.7; }
+.nose { fill: #ff5a4f; filter: drop-shadow(0 0 3px #ff5a4f); animation: nose 1.2s ease-in-out infinite; }
+
+.gallop { animation: gallop 0.45s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+
+.trail {
+  fill: none;
+  stroke: rgba(214, 230, 255, 0.55);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-dasharray: 2 5;
+  filter: drop-shadow(0 0 4px #9dbbff);
+}
+.trailDot { fill: #ffffff; animation: twinkle 0.9s ease-in-out infinite; }
+
+/* ================= Keyframes ================= */
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 1; }
+}
+
+@keyframes sparkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.55) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1) rotate(20deg); }
+}
+
+@keyframes shoot {
+  0% { opacity: 0; transform: translate(0, 0) rotate(-30deg); }
+  6% { opacity: 1; }
+  22%, 100% { opacity: 0; transform: translate(-300px, 175px) rotate(-30deg); }
+}
+
+/* 30 сек тутам: эхний ~13 сек дэлгэцийг баруунаас зүүн тийш нумаран гатлана, дараа нь алга */
+@keyframes fly {
+  0% { opacity: 0; transform: translate(calc(100vw + 20px), 34px) scale(0.85); }
+  3% { opacity: 1; }
+  22% { transform: translate(calc(50vw - 125px), 4px) scale(1); }
+  41% { opacity: 1; }
+  44% { opacity: 0; transform: translate(-290px, 26px) scale(0.85); }
+  100% { opacity: 0; transform: translate(-290px, 26px) scale(0.85); }
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+@keyframes gallop {
+  from { transform: rotate(-3deg); }
+  to { transform: rotate(3deg); }
+}
+
+@keyframes nose {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .star, .sparkle, .shooting, .trailDot, .nose, .gallop, .bob { animation: none; }
+  .flight { display: none; }
+}

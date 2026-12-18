@@ -1,0 +1,68 @@
+/* 3 секундын мөчлөг: эхний ~1 сек гэрэл гулсана, дараа нь 2 сек амарна */
+
+.wrap {
+  position: relative;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  animation: glow 3s ease-in-out infinite;
+}
+
+.img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Логоны хэлбэрээр mask хийсэн гэрлийн туяа */
+.shine {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    110deg,
+    rgba(255, 255, 255, 0) 38%,
+    rgba(255, 255, 255, 0.95) 48%,
+    rgba(214, 230, 255, 0.85) 52%,
+    rgba(255, 255, 255, 0) 62%
+  );
+  background-size: 260% 100%;
+  background-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  mix-blend-mode: screen;
+  animation: sweep 3s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+}
+
+.glint {
+  position: absolute;
+  margin: -8px 0 0 -8px;
+  opacity: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 0 6px #ffffff) drop-shadow(0 0 12px #7fb2ff);
+  animation: glint 3s ease-out infinite;
+}
+
+@keyframes sweep {
+  0% { background-position: 120% 0; }
+  35%, 100% { background-position: -40% 0; }
+}
+
+@keyframes glint {
+  0% { opacity: 0; transform: scale(0) rotate(0deg); }
+  10% { opacity: 1; transform: scale(1.15) rotate(45deg); }
+  22% { opacity: 0; transform: scale(0.3) rotate(90deg); }
+  100% { opacity: 0; transform: scale(0) rotate(90deg); }
+}
+
+@keyframes glow {
+  0%, 100% { filter: drop-shadow(0 0 18px rgba(127, 178, 255, 0.3)); }
+  15% { filter: drop-shadow(0 0 30px rgba(170, 205, 255, 0.65)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wrap, .shine, .glint { animation: none; }
+  .shine, .glint { display: none; }
+}

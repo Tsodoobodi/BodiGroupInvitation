@@ -1,0 +1,96 @@
+.hint {
+  position: fixed;
+  left: 50%;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  z-index: 25;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  height: 48px;
+  padding: 0 18px 0 14px;
+  border: 1px solid rgba(191, 212, 255, 0.4);
+  border-radius: 999px;
+  background: rgba(4, 16, 46, 0.78);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), 0 0 22px rgba(79, 134, 255, 0.35);
+  color: #eef4ff;
+  cursor: pointer;
+  opacity: 0;
+  transform: translate(-50%, 16px);
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  pointer-events: auto;
+}
+
+/* Хулганы дугуйн дүрс */
+.mouse {
+  position: relative;
+  flex: none;
+  width: 18px;
+  height: 28px;
+  border: 1.5px solid rgba(238, 244, 255, 0.85);
+  border-radius: 10px;
+  box-shadow: 0 0 12px rgba(127, 178, 255, 0.55);
+}
+.wheel {
+  position: absolute;
+  left: 50%;
+  top: 5px;
+  width: 3px;
+  height: 6px;
+  margin-left: -1.5px;
+  border-radius: 2px;
+  background: #ffffff;
+  animation: wheel 1.6s ease-in-out infinite;
+}
+
+.text {
+  font-size: 10px;
+  letter-spacing: 0.32em;
+  padding-left: 0.32em;
+  color: #f3ddb0;
+  white-space: nowrap;
+}
+
+.chevrons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #bfd4ff;
+  filter: drop-shadow(0 0 4px rgba(127, 178, 255, 0.8));
+}
+.chevrons svg {
+  display: block;
+  width: 14px;
+  height: 8px;
+  animation: chevron 1.6s ease-in-out infinite;
+}
+.chevrons svg:nth-child(2) {
+  margin-top: -2px;
+  animation-delay: 0.2s;
+}
+
+@keyframes wheel {
+  0% { opacity: 0; transform: translateY(0); }
+  20% { opacity: 1; }
+  70% { opacity: 0; transform: translateY(8px); }
+  100% { opacity: 0; transform: translateY(8px); }
+}
+
+@keyframes chevron {
+  0%, 100% { opacity: 0.2; transform: translateY(-2px); }
+  50% { opacity: 1; transform: translateY(2px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wheel, .chevrons svg { animation: none; }
+  .hint { transition: none; }
+}
