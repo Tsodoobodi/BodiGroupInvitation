@@ -6,8 +6,8 @@
 export const EVENT = {
   title: 'BODI Night 2027',
   startsAt: '2026-12-23T18:00:00+08:00',
-  dateText: '2026.12.23 | 17:00',
-  timeText: 'Зочид хүлээн авах 17:00 · Эхлэх 18:00',
+  dateText: '2026.12.23',
+  timeText: '17:00 PM',
   venue: 'Shangri-La Ulaanbaatar',
   address: 'Сүхбаатар дүүрэг, Олимпын гудамж 19',
   mapUrl: 'https://www.google.com/maps/search/?api=1&query=Shangri-La+Ulaanbaatar',
