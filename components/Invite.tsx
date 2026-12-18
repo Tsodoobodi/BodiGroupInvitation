@@ -159,7 +159,7 @@ export default function Invite({
           </svg>
           <div>
             <div className="t">{EVENT.dateText}</div>
-            <div className="s">{EVENT.timeText}</div>
+            {/* <div className="s">{EVENT.timeText}</div> */}
           </div>
         </div>
         <div className="info-row">
@@ -208,9 +208,8 @@ export default function Invite({
       )}
 
       <section className="section" id="rsvp">
-        <Kicker>ИРЭХ ЭСЭХЭЭ МЭДЭГДЭНЭ ҮҮ</Kicker>
         <div className="rsvp-box">
-          <div className="rsvp-q">BODI Night үдэшлэгт ирэх үү?</div>
+          <div className="rsvp-q"><Kicker>ТА ҮДЭШЛЭГТ ИРЭХ ҮҮ?</Kicker></div>
           <div className="rsvp-btns">
             <button
               type="button"
@@ -219,7 +218,7 @@ export default function Invite({
               disabled={saving !== null}
               aria-pressed={guest.rsvp === "yes"}
             >
-              {saving === "yes" ? "…" : "ИРНЭ"}
+              {saving === "yes" ? "…" : "ТИЙМ"}
             </button>
             <button
               type="button"
@@ -228,7 +227,7 @@ export default function Invite({
               disabled={saving !== null}
               aria-pressed={guest.rsvp === "no"}
             >
-              {saving === "no" ? "…" : "ИРЭХГҮЙ"}
+              {saving === "no" ? "…" : "ҮГҮЙ"}
             </button>
           </div>
           {rsvpError && (
